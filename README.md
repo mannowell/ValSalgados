@@ -1,56 +1,76 @@
-# ValLanches e Salgados 🥟
+# Val Lanches e Salgados — ValSalgados
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26.svg?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6.svg?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E.svg?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**ValLanches** é uma landing page moderna e elegante para venda de salgados artesanais. Desenvolvida com foco em alta conversão e estética premium (Glassmorphism e Dark Mode), a página apresenta os produtos, combos promocionais e facilita o contato direto com o cliente via WhatsApp.
+Landing page de salgados artesanais com cardápio e carrinho, em HTML/CSS/JavaScript
+sem framework. **Versão demonstrativa:** não é uma loja ativa.
 
-## 🚀 Funcionalidades
+## Estado honesto
 
-- **Design Premium:** Efeito Glassmorphism, UI limpa e destaques visuais com gradientes em tons de ouro e laranja.
-- **Cardápio Interativo:** Grade de produtos com descrição, preço e fotos.
-- **Carrinho de Compras:** Sistema completo de carrinho com persistência via `localStorage`, quantidades ajustáveis e total dinâmico.
-- **Integração WhatsApp:** Finalização de pedidos diretamente pelo WhatsApp com mensagem formatada, além de botão flutuante para contato rápido.
-- **Animações:** Transições CSS suaves e animações de entrada com [AOS](https://michalsnik.github.io/aos/).
-- **Totalmente Responsivo:** Menu *hamburger* no mobile e adaptação perfeita a todos os tamanhos de tela.
+- Os preços apresentados são apenas os que já estavam registados neste repositório
+  (R$ 5,00 por salgado; Kit Festa 1 Cento a R$ 50,00) e estão **por confirmar**
+  antes de qualquer venda. Nenhum preço novo foi inventado.
+- Endereço, horário e contactos antigos foram **retirados** da versão pública por
+  estarem por confirmar. Não há WhatsApp, e-mail ou mapa publicados.
+- O carrinho guarda os itens só no navegador (`localStorage`) e o botão final
+  **copia um resumo do pedido** — nenhum pedido é enviado, guardado em servidor
+  ou dado como recebido.
+- Fotos locais existentes: coxinha, risole e bolinha de queijo. Quibe, pastel de
+  camarão e enroladinho mostram um marcador «foto por confirmar» (antes vinham de
+  hotlinks/base64 de terceiros, removidos).
+- É um projeto distinto do repositório `Salgados` (site multipágina sem preços nem
+  carrinho): aqui a peça reutilizável é a landing com carrinho local.
 
-## 🛠️ Tecnologias Utilizadas
+## Funcionalidades
 
-- **Frontend:** HTML5, CSS3 Avançado (CSS Variables, Flexbox, CSS Grid).
-- **JavaScript:** Vanilla JS com classes ES6 (Carrinho).
-- **Tipografia:** Google Fonts (Oswald para títulos, Roboto para textos gerais).
-- **Ícones:** FontAwesome 6.4.
-- **Animações:** AOS (Animate On Scroll) + transições CSS `cubic-bezier`.
+- Cardápio com 6 salgados + Kit Festa, quantidades ajustáveis e total em R$ (pt-BR).
+- Carrinho persistente no aparelho, robusto a dados corrompidos no `localStorage`.
+- Lógica do carrinho isolada e testável em `js/utils.js`; DOM em `js/app.js`.
+- PWA instalável: `manifest.webmanifest`, service worker offline (`sw.js`) e
+  ícones gerados por código (`scripts/generate-icons.py`, só biblioteca padrão).
+- Sem dependência de CDN para funcionar: fontes/ícones externos são decorativos;
+  a animação AOS (versão não fixada) foi removida.
 
-## 📂 Arquitetura do Projeto
+## Como correr
+
+```bash
+python3 -m http.server 8000
+# abrir http://localhost:8000
+```
+
+Para gerar os ícones PWA localmente: `python3 scripts/generate-icons.py`
+(os PNG não são versionados; o build da Vercel gera-os — ver `vercel.json`).
+
+## Testes
+
+```bash
+node --test tests/utils.test.mjs
+node --check js/app.js && node --check js/utils.js && node --check sw.js
+```
+
+## Estrutura
 
 ```
-ValSalgados/
-├── index.html    # Estrutura HTML e JavaScript (Carrinho, Menu, Scroll)
-├── styles.css    # Estilos e responsividade
-├── images/       # Fotos dos produtos locais
-└── README.md
+index.html            # página única (cardápio, kit, informações, carrinho)
+styles.css            # estilos e responsividade
+js/utils.js           # lógica pura do carrinho (testada)
+js/app.js             # ligação ao DOM, copiar resumo, service worker
+images/               # fotos locais dos produtos
+icon.svg              # ícone/marcador de foto por confirmar
+manifest.webmanifest  # PWA
+sw.js                 # cache offline do esqueleto
+scripts/generate-icons.py
+tests/utils.test.mjs
+vercel.json           # deploy estático gratuito
 ```
 
+## Pendente antes de uso comercial
 
-## 👤 Autor
+1. Confirmar preços atuais, endereço, horário e um contacto real do negócio.
+2. Decidir o destino dos pedidos (ex.: WhatsApp confirmado) e só então ligar o envio.
+3. Fotos reais do quibe, pastel de camarão e enroladinho.
 
-**Wellison Oliveira** ([@mannowell](https://github.com/mannowell))
+## Autor e licença
 
-Desenvolvido com HTML, CSS e JavaScript moderno.
-
-## 📄 Licença
-
-Este projeto está licenciado sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
-## 🤝 Contribuindo
-
-Contribuições são bem-vindas! Siga os passos abaixo:
-
-1. Faça um fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/MinhaFeature`)
-3. Commit suas mudanças (`git commit -m 'Adiciona nova feature'`)
-4. Push para a branch (`git push origin feature/MinhaFeature`)
-5. Abra um Pull Request
+**Wellison Oliveira** ([@mannowell](https://github.com/mannowell)) — licença
+[MIT](LICENSE).
