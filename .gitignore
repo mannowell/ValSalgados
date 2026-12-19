@@ -14,3 +14,10 @@ node_modules/
 
 # Logs
 *.log
+
+# Ambiente / segredos (nunca versionar)
+.env
+.env.*
+
+# Ícones PWA gerados por scripts/generate-icons.py
+icons/*.png

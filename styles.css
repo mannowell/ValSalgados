@@ -735,3 +735,9 @@
             top: -8px;
             right: -10px;
         }
+
+/* Versão demonstrativa + acessibilidade */
+.demo-banner { margin-top: 84px; padding: 12px 20px; text-align: center; background: rgba(255,157,0,.12); border-bottom: 1px solid rgba(255,157,0,.4); color: var(--text-main); font-size: .95rem; }
+#pedidoStatus { min-height: 1.4em; text-align: center; color: var(--accent-gold); }
+:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
